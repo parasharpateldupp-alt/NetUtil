@@ -1,0 +1,20 @@
+NetUtil is a lightweight, privacy-focused Android utility designed to provide fast, direct shortcuts to Android's native mobile network configuration menus.
+
+Modern Android devices support versatile cellular modes including 5G NR (New Radio) and 4G LTE, but carriers and device manufacturers often bury or restrict direct access to preferred network selectors in the standard settings app. NetUtil simplifies access to these native configuration pages without requiring root access or dangerous permissions.
+
+Key Features:
+
+• NR Only (5G Only) Shortcut
+Quickly opens Android's hidden Phone Information (RadioInfo) page, allowing users to select "NR Only" mode where supported by hardware and mobile operators.
+
+• Switch to 4G Shortcut
+Opens the device's native Preferred Network Type selector or mobile network settings so you can easily restore reliable 4G LTE connectivity or select auto modes (Prefer 5G, Prefer 4G, LTE Only).
+
+• Compatibility & Graceful Fallback
+If your device manufacturer restricts third-party apps from launching specific internal menus directly, NetUtil displays step-by-step guidance and provides a one-tap copy shortcut for Android's universal dialer code (*#*#4636#*#*).
+
+• Modern & Refined Design
+Built with modern Jetpack Compose Material 3 featuring both Dark and Light themes, high-contrast typography, and smooth animations.
+
+• Privacy First & Open Source
+NetUtil does not request internet access, contains no advertisements, and includes zero tracking or telemetry libraries. 100% Free and Open Source Software (FOSS).

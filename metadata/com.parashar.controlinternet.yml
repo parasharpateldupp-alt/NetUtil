@@ -1,0 +1,37 @@
+Categories:
+  - Connectivity
+  - System
+License: MIT
+AuthorName: Parashar Patel
+AuthorWebSite: https://t.me/Parashar_Patel
+SourceCode: https://github.com/parasharpateldupp-alt/NetUtil
+IssueTracker: https://github.com/parasharpateldupp-alt/NetUtil/issues
+
+AutoName: NetUtil
+Summary: Quick shortcuts to Android 5G NR and 4G LTE network settings
+
+Description: |-
+  NetUtil is a lightweight, privacy-focused Android utility that provides convenient
+  shortcuts to native mobile network configuration settings on compatible Android devices.
+
+  Key Features:
+  * NR Only (5G Only): Directly opens Android's internal Phone Information page to allow selecting NR Only where supported.
+  * Switch to 4G: Launches the native Preferred Network Type selector to restore LTE connectivity.
+  * Compatibility Fallback: Provides guidance and universal dialer code (*#*#4636#*#*) shortcut for carrier-restricted devices.
+  * Privacy-First: Completely offline utility requiring zero internet or tracking permissions.
+  * Clean UI: Built with Jetpack Compose Material 3 supporting both dark and light modes.
+
+RepoType: git
+Repo: https://github.com/parasharpateldupp-alt/NetUtil.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: v1.0.0
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1

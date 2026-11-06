@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_dark">#0B0F19</color>
+    <color name="surface_dark">#121826</color>
+    <color name="accent_5g">#00D2FF</color>
+    <color name="accent_4g">#00E599</color>
+    <color name="glass_card_bg">#182236</color>
+    <color name="glass_card_border">#334E68</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_secondary">#94A3B8</color>
+</resources>

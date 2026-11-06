@@ -1,0 +1,63 @@
+<resources>
+    <string name="app_name">NetUtil</string>
+    <string name="app_subtitle">Take control of your mobile network.</string>
+    
+    <!-- NR Only -->
+    <string name="nr_only_title">NR Only</string>
+    <string name="nr_only_badge">5G ONLY</string>
+    <string name="nr_only_subtitle">Force your device to use 5G NR where supported.</string>
+    <string name="nr_only_button">Open Settings</string>
+    
+    <!-- Switch to 4G -->
+    <string name="switch_4g_title">Switch to 4G</string>
+    <string name="switch_4g_badge">4G LTE</string>
+    <string name="switch_4g_subtitle">Restore LTE connectivity for reliable mobile internet.</string>
+    <string name="switch_4g_button">Open Settings</string>
+    
+    <!-- Instructions Headers -->
+    <string name="instructions_title">Step-by-Step Instructions</string>
+    <string name="hide_instructions">Hide Instructions</string>
+    <string name="show_instructions">Show Instructions</string>
+    
+    <!-- NR Only Steps -->
+    <string name="nr_step_1">Tap the NR Only button.</string>
+    <string name="nr_step_2">The Phone Information page will open.</string>
+    <string name="nr_step_3">Find the \"Set Preferred Network Type\" option.</string>
+    <string name="nr_step_4">Select \"NR Only\" from the available options.</string>
+    <string name="nr_step_5">Wait a few seconds for the network to reconnect.</string>
+    <string name="nr_step_6">If mobile internet does not work, switch back to LTE/4G.</string>
+    
+    <!-- Switch to 4G Steps -->
+    <string name="lte_step_1">Tap the Switch to 4G button.</string>
+    <string name="lte_step_2">The Mobile Network / SIM settings page will open.</string>
+    <string name="lte_step_3">Find \"Preferred Network Type\" or \"Network Mode\".</string>
+    <string name="lte_step_4">Select \"Prefer 4G\", \"5G/4G Auto\", or \"LTE Only\", depending on available options.</string>
+    <string name="lte_step_5">Wait a few seconds for the network to reconnect.</string>
+    <string name="lte_step_6">Your phone should now use 4G/LTE where coverage is available.</string>
+    
+    <!-- Feedback & Support Section -->
+    <string name="feedback_title">Feedback &amp; Support</string>
+    <string name="feedback_subtitle">Found a bug or have a suggestion? Let me know.</string>
+    <string name="contact_telegram">Contact Developer on Telegram</string>
+    
+    <!-- Bottom Credit Text (Exact required string) -->
+    <string name="footer_signature">Made with Love ❤️ by Parashar Patel</string>
+    
+    <!-- Native Selector Fallback Dialog -->
+    <string name="native_fallback_title">Network Selector Unavailable</string>
+    <string name="native_fallback_msg">Your device does not expose a separate network selector. Opening Phone Information settings instead.</string>
+    <string name="open_phone_info">Open Phone Information</string>
+    
+    <!-- Dialer Fallback Dialog -->
+    <string name="dialer_fallback_title">Direct Settings Access Restricted</string>
+    <string name="dialer_fallback_msg">Your device manufacturer has restricted third-party apps from directly launching the internal Testing settings.\n\nYou can still manually open the Phone Information page using Android\'s universal secret dialer code:</string>
+    <string name="dialer_code">*#*#4636#*#*</string>
+    <string name="copy_code">Copy Code</string>
+    <string name="code_copied">Dialer code copied to clipboard!</string>
+    <string name="open_dialer">Open Dialer</string>
+    <string name="cancel">Dismiss</string>
+    
+    <string name="toast_opening_phone_info">Opening Phone Information (NR Only)…</string>
+    <string name="toast_opening_network_pref">Opening Mobile Network Settings…</string>
+    <string name="device_compatibility_note">Note: Available network options depend on your phone model, SIM card, and mobile carrier.</string>
+</resources>

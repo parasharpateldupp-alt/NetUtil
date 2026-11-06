@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Clean, professional 5G Material Symbol -->
+    <!-- Digit 5 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,7h7c0.55,0 1,0.45 1,1v2.5c0,0.55 -0.45,1 -1,1H5.5v1.5H9c1.1,0 2,0.9 2,2V16c0,1.1 -0.9,2 -2,2H3v-2h6v-1.5H4c-0.55,0 -1,-0.45 -1,-1V7z M5,9h4V8H5V9z"/>
+    <!-- Letter G -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14,7h6c1.1,0 2,0.9 2,2v6c0,1.1 -0.9,2 -2,2h-6c-1.1,0 -2,-0.9 -2,-2V9c0,-1.1 0.9,-2 2,-2zm0,2v6h6v-3h-3.5v-1.5H20V9h-6z"/>
+</vector>
