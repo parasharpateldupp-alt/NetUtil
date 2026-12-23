@@ -25,6 +25,9 @@ val Mint4GLightGlow = Color(0x1F059669)
 val TelegramBlue = Color(0xFF229ED9)
 val RoyalPurple = Color(0xFF7C3AED)
 val AmberWarning = Color(0xFFD97706)
+val DonationRose = Color(0xFFF43F5E)
+val DonationRoseGlow = Color(0x33F43F5E)
+val DonationAmber = Color(0xFFF59E0B)
 
 // Glass Surfaces - Dark
 val GlassSurfaceDark = Color(0xFF161F30).copy(alpha = 0.65f)

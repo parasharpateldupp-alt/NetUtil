@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.parashar.controlinternet.R
 import com.parashar.controlinternet.ui.components.DialerFallbackDialog
+import com.parashar.controlinternet.ui.components.DonationSection
 import com.parashar.controlinternet.ui.components.FeatureCard
 import com.parashar.controlinternet.ui.components.HeaderSection
 import com.parashar.controlinternet.ui.components.NativeFallbackDialog
@@ -214,6 +215,11 @@ fun HomeScreen(
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
+
+                // Donation & Support Panel
+                DonationSection()
+
+                Spacer(modifier = Modifier.height(20.dp))
 
                 // Feedback & Support Section (Above Developer Credit)
                 SupportSection()

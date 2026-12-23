@@ -39,6 +39,18 @@
     <string name="feedback_title">Feedback &amp; Support</string>
     <string name="feedback_subtitle">Found a bug or have a suggestion? Let me know.</string>
     <string name="contact_telegram">Contact Developer on Telegram</string>
+
+    <!-- Donation Section -->
+    <string name="donation_title">Support NetUtil</string>
+    <string name="donation_badge">100% AD-FREE</string>
+    <string name="donation_message">NetUtil is 100% free, offline, and contains zero advertisements. If this tool helped you lock 5G or restore your mobile data, consider buying me a coffee or donating to help keep NetUtil active and forever ad-free!</string>
+    <string name="donation_upi_label">Direct UPI ID</string>
+    <string name="donation_button_pay">Donate with UPI</string>
+    <string name="donation_button_copy">Copy UPI ID</string>
+    <string name="donation_copied_toast">UPI ID copied: %1$s ❤️</string>
+    <string name="donation_no_upi_app">No UPI app found. UPI ID copied to clipboard!</string>
+    <string name="donation_quick_tip">Choose an amount or tap Donate:</string>
+    <string name="donation_upi_apps_hint">Works with Google Pay, PhonePe, Paytm, BHIM &amp; all UPI apps</string>
     
     <!-- Bottom Credit Text (Exact required string) -->
     <string name="footer_signature">Made with Love ❤️ by Parashar Patel</string>

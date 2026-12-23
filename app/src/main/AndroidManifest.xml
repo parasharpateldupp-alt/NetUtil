@@ -5,8 +5,13 @@
         <intent>
             <action android:name="android.intent.action.MAIN" />
         </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="upi" />
+        </intent>
         <package android:name="com.android.phone" />
         <package android:name="com.android.settings" />
+        <package android:name="org.telegram.messenger" />
     </queries>
 
     <application

@@ -16,6 +16,8 @@ object NetworkSettingsHelper {
     const val DIALER_CODE = "*#*#4636#*#*"
     const val TELEGRAM_USERNAME = "Parashar_Patel"
     const val TELEGRAM_URL = "https://t.me/Parashar_Patel"
+    const val UPI_ID = "parasharpateldupp-1@oksbi"
+    const val UPI_PAYEE_NAME = "Parashar Patel"
 
     // Primary target identified via Activity Launcher
     const val PREFERRED_NETWORK_TYPE_PACKAGE = "com.android.phone"
@@ -275,6 +277,43 @@ object NetworkSettingsHelper {
             true
         } catch (e: Exception) {
             Log.e(TAG, "Failed to copy to clipboard: ${e.localizedMessage}")
+            false
+        }
+    }
+
+    /**
+     * Launches a UPI payment intent targeting supported apps (GPay, PhonePe, Paytm, BHIM, etc.).
+     */
+    fun openUpiPayment(
+        context: Context,
+        upiId: String = UPI_ID,
+        payeeName: String = UPI_PAYEE_NAME,
+        amount: String? = null
+    ): Boolean {
+        return try {
+            val uriBuilder = Uri.Builder()
+                .scheme("upi")
+                .authority("pay")
+                .appendQueryParameter("pa", upiId)
+                .appendQueryParameter("pn", payeeName)
+                .appendQueryParameter("tn", "Support NetUtil Development")
+                .appendQueryParameter("cu", "INR")
+
+            if (!amount.isNullOrBlank()) {
+                uriBuilder.appendQueryParameter("am", amount)
+            }
+
+            val upiUri = uriBuilder.build()
+            val intent = Intent(Intent.ACTION_VIEW, upiUri).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            val chooser = Intent.createChooser(intent, "Donate via UPI").apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            context.startActivity(chooser)
+            true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to launch UPI intent: ${e.localizedMessage}")
             false
         }
     }
