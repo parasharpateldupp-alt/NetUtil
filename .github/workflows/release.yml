@@ -1,0 +1,135 @@
+name: Build & Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to release (e.g. v1.0.11)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.tag.outputs.name }}
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Run unit tests, lint, and build release APK
+        run: |
+          chmod +x gradlew
+          ./gradlew test lint assembleRelease --no-daemon
+
+      - name: Sign release APK
+        id: sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          TAG="${{ steps.tag.outputs.name }}"
+          OUT_APK="NetUtil-${TAG}.apk"
+          cp app/build/outputs/apk/release/app-release-unsigned.apk "$OUT_APK"
+
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+            "$APKSIGNER" sign \
+              --ks release.keystore \
+              --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass "pass:$KEYSTORE_PASSWORD" \
+              --key-pass "pass:$KEY_PASSWORD" \
+              "$OUT_APK"
+            rm -f release.keystore
+          else
+            keytool -genkeypair -v \
+              -keystore debug-release.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+            "$APKSIGNER" sign \
+              --ks debug-release.keystore \
+              --ks-key-alias androiddebugkey \
+              --ks-pass pass:android \
+              --key-pass pass:android \
+              "$OUT_APK"
+            rm -f debug-release.keystore
+          fi
+
+          "$APKSIGNER" verify --print-certs "$OUT_APK"
+          SHA256="$(sha256sum "$OUT_APK" | awk '{print $1}')"
+          SIZE="$(stat -c '%s' "$OUT_APK")"
+          echo "apk=$OUT_APK" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.tag.outputs.name }}"
+          VERSION="${TAG#v}"
+          VERSION_CODE="$(grep -E '^\s*versionCode\s*=' app/build.gradle.kts | head -n1 | tr -dc '0-9')"
+          CHANGELOG_FILE="fastlane/metadata/android/en-US/changelogs/${VERSION_CODE}.txt"
+
+          {
+            echo "## NetUtil ${TAG}"
+            echo ""
+            if [ -f "$CHANGELOG_FILE" ]; then
+              echo "### What's New"
+              cat "$CHANGELOG_FILE"
+              echo ""
+            fi
+            echo "---"
+            echo ""
+            echo "### Package Details & Verification"
+            echo "* **Application ID**: \`com.parashar.controlinternet\`"
+            echo "* **Version Name**: \`${VERSION}\`"
+            echo "* **Version Code**: \`${VERSION_CODE}\`"
+            echo "* **APK Size**: \`${{ steps.sign.outputs.size }}\` bytes"
+            echo ""
+            echo "#### SHA-256 Checksum:"
+            echo '```'
+            echo "${{ steps.sign.outputs.sha256 }}  ${{ steps.sign.outputs.apk }}"
+            echo '```'
+            echo ""
+            echo "---"
+            echo "*Made with Love ❤️ by Parashar Patel*"
+          } > RELEASE_NOTES.md
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${{ steps.sign.outputs.apk }}" --clobber
+            gh release edit "$TAG" --title "NetUtil ${TAG}" --notes-file RELEASE_NOTES.md
+          else
+            gh release create "$TAG" "${{ steps.sign.outputs.apk }}" \
+              --title "NetUtil ${TAG}" \
+              --notes-file RELEASE_NOTES.md \
+              --latest
+          fi
