@@ -1,0 +1,3 @@
+• Added 100% optional UPI donation & support panel (parasharpateldupp-1@oksbi).
+• Added Android 11+ <queries> support for UPI payment apps.
+• Improved theme toggle and polished layout spacing.

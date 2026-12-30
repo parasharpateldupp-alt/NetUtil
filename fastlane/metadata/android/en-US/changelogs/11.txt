@@ -1,0 +1,5 @@
+• ColorOS / OxygenOS / Realme UI (OPPO, OnePlus, Realme): Switch to 4G now launches OplusSimSettingsImpl directly.
+• HyperOS / MIUI (Xiaomi, Redmi, POCO): Direct launch to PreferredNetworkTypeListPreference.
+• Added ROM-specific Switch to 4G step-by-step instructions.
+• Fixed dark borders on adaptive & round launcher icons and prevented Telegram/UPI button text clipping.
+• Reduced APK size (~1.3 MB) with R8 shrinking and F-Droid reproducible builds.

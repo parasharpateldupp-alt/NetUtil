@@ -52,11 +52,13 @@ NetUtil is completely offline, privacy-first, contains **zero ads**, and require
 - **In-App Guide:** Includes step-by-step instructions showing exactly where to find *Set Preferred Network Type* and choose *NR Only*.
 
 ### 2. ⚡ Switch to 4G
-- **Direct Target:** Android's native **Preferred Network Type selector** (`com.android.phone.settings.PreferredNetworkTypeListPreference`) and Mobile Network Settings.
-- **Use Case:** Quickly restore LTE connectivity, enable 5G/4G Auto mode, or pick your carrier's recommended default network mode.
+- **OPPO / OnePlus / Realme (ColorOS / OxygenOS / Realme UI):** Directly opens `com.android.phone.simsettings.OplusSimSettingsImpl` to reach SIM & Preferred Network settings without dropping onto a generic SIM overview screen.
+- **Xiaomi / Redmi / POCO (HyperOS / MIUI):** Directly launches the native **Preferred Network Type selector** (`com.android.phone.settings.PreferredNetworkTypeListPreference`).
+- **Other Android Builds:** Dynamically scans exported preferred-network selector activities with a clean fallback to Mobile Network Settings.
+- **ROM-Tailored Instructions:** Automatically shows matching step-by-step instructions for ColorOS / OxygenOS / Realme UI vs HyperOS / MIUI.
 
 ### 3. 🛡️ Compatibility & Fallback Support
-- **OEM-Aware Routing:** Tries multiple vendor-specific intent endpoints across Xiaomi, Samsung, OnePlus, Motorola, and Google Pixel devices.
+- **ROM-Aware Routing:** Detects HyperOS/MIUI, ColorOS/OxygenOS/Realme UI, and AOSP/other OEM environments automatically using system properties and device vendor metadata.
 - **Universal Dialer Fallback:** If device firmware strictly restricts third-party apps from launching hidden engineering screens, NetUtil displays a clean dialog with one-tap clipboard copy and dialer launcher for Android's universal code:
   ```
   *#*#4636#*#*
@@ -87,20 +89,16 @@ Please note that Android cellular behavior is governed by hardware, vendor firmw
 ## 📥 Installation
 
 ### Method 1: GitHub Releases (Recommended)
-Download the latest signed APK directly from the [GitHub Releases page](https://github.com/parasharpateldupp-alt/NetUtil/releases).
+Download the latest APK (`NetUtil-v1.0.11.apk`) directly from the [GitHub Releases page](https://github.com/parasharpateldupp-alt/NetUtil/releases).
 
 ### Method 2: Install via ADB
 ```bash
-# Clone the repository
-git clone https://github.com/parasharpateldupp-alt/NetUtil.git
-cd NetUtil
-
-# Install the pre-built APK
-adb install -r release/netutil.apk
+# Install the downloaded release APK
+adb install -r NetUtil-v1.0.11.apk
 ```
 
 ### Method 3: F-Droid (Inclusion Pending)
-Submission to official F-Droid (`fdroiddata`) is in progress. Once merged, NetUtil will be available directly in the F-Droid store client.
+Submission to official F-Droid (`fdroiddata`) is prepared with Fastlane metadata and reproducible Gradle settings (`dependenciesInfo` disabled). Once merged, NetUtil will be available directly in the F-Droid store client.
 
 ---
 

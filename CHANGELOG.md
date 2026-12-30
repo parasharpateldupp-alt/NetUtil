@@ -5,6 +5,22 @@ All notable changes to **NetUtil** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.11] - 2026-12-30
+
+### Added
+- **ColorOS / OxygenOS / Realme UI (OPPO, OnePlus, Realme) routing:** Launches `com.android.phone.simsettings.OplusSimSettingsImpl` for **Switch to 4G**.
+- **HyperOS / MIUI (Xiaomi, Redmi, POCO) routing:** Directly launches `com.android.phone.settings.PreferredNetworkTypeListPreference` for **Switch to 4G**, with exported-activity discovery fallback on other ROMs.
+- **ROM-specific step-by-step instructions:** **Switch to 4G** dynamically adapts its instructions for ColorOS / OxygenOS / Realme UI vs HyperOS / MIUI vs generic Android devices.
+- **Fastlane release changelogs:** Added `fastlane/metadata/android/en-US/changelogs/` (`1.txt`, `10.txt`, `11.txt`) for F-Droid.
+
+### Fixed
+- **Borderless launcher icons:** Regenerated adaptive (`ic_launcher_foreground`, `ic_launcher_background`) and legacy (`ic_launcher`, `ic_launcher_round`) mipmap assets cleanly from the `2048×2048` master logo with no dark outer borders.
+- **Button text wrapping:** Updated **Contact Developer on Telegram** and **Donate with UPI** buttons to use responsive `heightIn(min = 48.dp)` and vertical padding so wrapped multi-line labels are never clipped.
+
+### Changed
+- Reduced release APK size by replacing `material-icons-extended` with local vector drawables and enabling R8 code/resource shrinking.
+- Disabled AGP encrypted `dependenciesInfo` metadata in APKs/bundles for F-Droid reproducible builds.
+
 ## [1.0.10] - 2026-11-13
 
 ### Added

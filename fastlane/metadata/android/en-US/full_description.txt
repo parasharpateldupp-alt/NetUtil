@@ -7,14 +7,14 @@ Key Features:
 • NR Only (5G Only) Shortcut
 Quickly opens Android's hidden Phone Information (RadioInfo) page, allowing users to select "NR Only" mode where supported by hardware and mobile operators.
 
-• Switch to 4G Shortcut
-Opens the device's native Preferred Network Type selector or mobile network settings so you can easily restore reliable 4G LTE connectivity or select auto modes (Prefer 5G, Prefer 4G, LTE Only).
+• Switch to 4G Shortcut (ROM-Aware)
+Opens ColorOS / OxygenOS / Realme UI's SIM & Network settings (OplusSimSettingsImpl) on OPPO, OnePlus, and Realme devices, MIUI / HyperOS's Preferred Network Type selector on Xiaomi, Redmi, and POCO devices, or exported network settings on other Android builds—paired with tailored step-by-step instructions for your ROM.
 
 • Compatibility & Graceful Fallback
-If your device manufacturer restricts third-party apps from launching specific internal menus directly, NetUtil displays step-by-step guidance and provides a one-tap copy shortcut for Android's universal dialer code (*#*#4636#*#*).
+If your device manufacturer restricts third-party apps from launching internal testing menus directly, NetUtil displays step-by-step guidance and provides a one-tap copy and dialer shortcut for Android's universal secret code (*#*#4636#*#*).
 
 • Modern & Refined Design
-Built with modern Jetpack Compose Material 3 featuring both Dark and Light themes, high-contrast typography, and smooth animations.
+Built with modern Jetpack Compose Material 3 featuring both Dark and Light themes, high-contrast typography, and clean animations.
 
 • Privacy First & Open Source
-NetUtil does not request internet access, contains no advertisements, and includes zero tracking or telemetry libraries. 100% Free and Open Source Software (FOSS).
+NetUtil does not request internet access, contains no advertisements, and includes zero tracking or telemetry libraries. 100% Free and Open Source Software (FOSS) under the MIT License.

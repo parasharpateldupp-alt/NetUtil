@@ -27,13 +27,29 @@
     <string name="nr_step_5">Wait a few seconds for the network to reconnect.</string>
     <string name="nr_step_6">If mobile internet does not work, switch back to LTE/4G.</string>
     
-    <!-- Switch to 4G Steps -->
+    <!-- Switch to 4G Steps (Generic Fallback) -->
     <string name="lte_step_1">Tap the Switch to 4G button.</string>
     <string name="lte_step_2">The Mobile Network / SIM settings page will open.</string>
     <string name="lte_step_3">Find \"Preferred Network Type\" or \"Network Mode\".</string>
     <string name="lte_step_4">Select \"Prefer 4G\", \"5G/4G Auto\", or \"LTE Only\", depending on available options.</string>
     <string name="lte_step_5">Wait a few seconds for the network to reconnect.</string>
     <string name="lte_step_6">Your phone should now use 4G/LTE where coverage is available.</string>
+
+    <!-- Switch to 4G Steps (OPPO / OnePlus / Realme - ColorOS / OxygenOS / Realme UI) -->
+    <string name="lte_oplus_step_1">Tap the Switch to 4G button.</string>
+    <string name="lte_oplus_step_2">The ColorOS / OxygenOS / Realme UI SIM &amp; Network settings screen will open.</string>
+    <string name="lte_oplus_step_3">Select your active SIM (if prompted) and tap \"Preferred network type\".</string>
+    <string name="lte_oplus_step_4">Choose \"4G preferred\" (or \"4G/3G/2G (Auto)\").</string>
+    <string name="lte_oplus_step_5">Wait a few seconds for your network to reconnect on 4G/LTE.</string>
+    <string name="lte_oplus_step_6">Your device will stay on 4G/LTE until you switch back to 5G preferred.</string>
+
+    <!-- Switch to 4G Steps (Xiaomi / Redmi / POCO - HyperOS / MIUI) -->
+    <string name="lte_miui_step_1">Tap the Switch to 4G button.</string>
+    <string name="lte_miui_step_2">The MIUI / HyperOS \"Preferred network type\" screen will open directly.</string>
+    <string name="lte_miui_step_3">Select \"Prefer LTE\" (or \"Prefer 4G\") from the available options.</string>
+    <string name="lte_miui_step_4">If you use dual SIMs, ensure the active data SIM tab at the top is selected.</string>
+    <string name="lte_miui_step_5">Wait a few seconds for your mobile signal to reconnect.</string>
+    <string name="lte_miui_step_6">Select \"Prefer 5G\" anytime when you want to switch back to 5G.</string>
     
     <!-- Feedback & Support Section -->
     <string name="feedback_title">Feedback &amp; Support</string>
@@ -42,8 +58,8 @@
 
     <!-- Donation Section -->
     <string name="donation_title">Support NetUtil</string>
-    <string name="donation_badge">100% AD-FREE</string>
-    <string name="donation_message">NetUtil is 100% free, offline, and contains zero advertisements. If this tool helped you lock 5G or restore your mobile data, consider buying me a coffee or donating to help keep NetUtil active and forever ad-free!</string>
+    <string name="donation_badge" formatted="false">100% AD-FREE</string>
+    <string name="donation_message" formatted="false">NetUtil is 100% free, offline, and contains zero advertisements. If this tool helped you lock 5G or restore your mobile data, consider buying me a coffee or donating to help keep NetUtil active and forever ad-free!</string>
     <string name="donation_upi_label">Direct UPI ID</string>
     <string name="donation_button_pay">Donate with UPI</string>
     <string name="donation_button_copy">Copy UPI ID</string>
@@ -71,5 +87,7 @@
     
     <string name="toast_opening_phone_info">Opening Phone Information (NR Only)…</string>
     <string name="toast_opening_network_pref">Opening Mobile Network Settings…</string>
+    <string name="toast_opening_preferred_selector">Opening Preferred Network Type…</string>
+    <string name="toast_opening_oplus_network_pref">Opening SIM &amp; Network Settings…</string>
     <string name="device_compatibility_note">Note: Available network options depend on your phone model, SIM card, and mobile carrier.</string>
 </resources>

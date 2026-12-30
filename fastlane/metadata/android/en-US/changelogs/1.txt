@@ -1,0 +1,4 @@
+• Initial NetUtil release with NR Only (5G Only) shortcut to Phone Information.
+• Direct Switch to 4G shortcut for native Preferred Network Type settings.
+• Graceful OEM restriction fallback with *#*#4636#*#* dialer integration.
+• Material 3 Dark and Light themes with step-by-step instructions.

@@ -57,6 +57,7 @@ fun HomeScreen(
 
     var showDialerFallbackDialog by remember { mutableStateOf(false) }
     var showNativeFallbackDialog by remember { mutableStateOf(false) }
+    val romFamily = remember { NetworkSettingsHelper.detectRomFamily() }
 
     // Dynamic accent colors for theme-appropriate contrast
     val accent5G = if (isDarkTheme) Cyan5G else Cyan5GLight
@@ -71,14 +72,32 @@ fun HomeScreen(
         stringResource(id = R.string.nr_step_6)
     )
 
-    val lteInstructions = listOf(
-        stringResource(id = R.string.lte_step_1),
-        stringResource(id = R.string.lte_step_2),
-        stringResource(id = R.string.lte_step_3),
-        stringResource(id = R.string.lte_step_4),
-        stringResource(id = R.string.lte_step_5),
-        stringResource(id = R.string.lte_step_6)
-    )
+    val lteInstructions = when (NetworkSettingsHelper.instructionProfileFor(romFamily)) {
+        NetworkSettingsHelper.Switch4gInstructionProfile.OPLUS -> listOf(
+            stringResource(id = R.string.lte_oplus_step_1),
+            stringResource(id = R.string.lte_oplus_step_2),
+            stringResource(id = R.string.lte_oplus_step_3),
+            stringResource(id = R.string.lte_oplus_step_4),
+            stringResource(id = R.string.lte_oplus_step_5),
+            stringResource(id = R.string.lte_oplus_step_6)
+        )
+        NetworkSettingsHelper.Switch4gInstructionProfile.MIUI_HYPEROS -> listOf(
+            stringResource(id = R.string.lte_miui_step_1),
+            stringResource(id = R.string.lte_miui_step_2),
+            stringResource(id = R.string.lte_miui_step_3),
+            stringResource(id = R.string.lte_miui_step_4),
+            stringResource(id = R.string.lte_miui_step_5),
+            stringResource(id = R.string.lte_miui_step_6)
+        )
+        NetworkSettingsHelper.Switch4gInstructionProfile.GENERIC -> listOf(
+            stringResource(id = R.string.lte_step_1),
+            stringResource(id = R.string.lte_step_2),
+            stringResource(id = R.string.lte_step_3),
+            stringResource(id = R.string.lte_step_4),
+            stringResource(id = R.string.lte_step_5),
+            stringResource(id = R.string.lte_step_6)
+        )
+    }
 
     // Handlers for the two distinct destinations:
     // Destination 1 (NR Only): Directly opens Phone Information (RadioInfo) page
@@ -92,13 +111,31 @@ fun HomeScreen(
         )
     }
 
-    // Destination 2 (Switch to 4G): Opens native Mobile Network / Preferred Network Type selector
+    // Destination 2 (Switch to 4G): Opens OplusSimSettingsImpl on OPlus, PreferredNetworkTypeListPreference on MIUI/HyperOS
     val handleOpenNativeNetworkSettings: () -> Unit = {
-        Toast.makeText(context, context.getString(R.string.toast_opening_network_pref), Toast.LENGTH_SHORT).show()
         NetworkSettingsHelper.openNativeNetworkPreferenceSelector(
             context = context,
             onFallbackToPhoneInfo = {
                 showNativeFallbackDialog = true
+            },
+            onOpenedPreferredSelector = { target ->
+                val messageRes = if (target.className == NetworkSettingsHelper.OPLUS_SIM_SETTINGS_CLASS) {
+                    R.string.toast_opening_oplus_network_pref
+                } else {
+                    R.string.toast_opening_preferred_selector
+                }
+                Toast.makeText(
+                    context,
+                    context.getString(messageRes),
+                    Toast.LENGTH_SHORT
+                ).show()
+            },
+            onOpenedMobileNetworkFallback = {
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.toast_opening_network_pref),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         )
     }
